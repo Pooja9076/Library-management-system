@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Forgot Password</title>
+
+  <style>
+    body{
+      text-align:center;
+      margin-top:80px;
+      font-family:'Poppins', sans-serif;
+
+      background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+      background-size:400% 400%;
+      animation:gradientBG 10s ease infinite;
+      color:white;
+    }
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .box{
+      background:rgba(255,255,255,0.1);
+      padding:30px;
+      border-radius:15px;
+      display:inline-block;
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 15px rgba(0,0,0,0.3);
+    }
+
+    input{
+      padding:12px;
+      width:220px;
+      border:none;
+      border-radius:6px;
+      margin:10px;
+    }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      background:#fff;
+      color:#333;
+      border-radius:6px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    a{
+      color:#fff;
+      display:block;
+      margin-top:15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Recover Password</h1>
+
+<div class="box">
+  <input type="text" id="user" placeholder="Enter Username"><br>
+
+  <button onclick="recover()">Get Password</button>
+
+  <a href="login.html">← Back to Login</a>
+</div>
+
+<script>
+function recover(){
+  let user = document.getElementById("user").value;
+
+  let savedUser = localStorage.getItem("adminUser");
+  let savedPass = localStorage.getItem("adminPass");
+
+  if(user === savedUser){
+    alert("Your Password: " + savedPass);
+  } else {
+    alert("User not found ❌");
+  }
+}
+</script>
+
+</body>
+</html>

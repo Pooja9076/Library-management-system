@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+
+  <style>
+    body{
+      text-align:center;
+      font-family:'Poppins', sans-serif;
+      color:white;
+      background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+      background-size:400% 400%;
+      animation:gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    h1{ margin-top:20px; }
+
+    .controls{ margin:20px; }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      border-radius:8px;
+      background:#fff;
+      color:#333;
+      cursor:pointer;
+      font-weight:bold;
+      margin:5px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#ddd;
+      transform:scale(1.05);
+    }
+
+    table{
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    th, td{
+      padding:10px;
+      color:white;
+    }
+
+    .late{ background-color: rgba(255,0,0,0.3); }
+    .ontime{ background-color: rgba(0,255,0,0.2); }
+
+    input{
+      padding:5px;
+      border-radius:5px;
+      border:none;
+    }
+
+    /* ✅ FIXED LOGOUT BUTTON */
+    .logout-btn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:red;
+      color:white;
+      z-index:9999;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ WORKING LOGOUT BUTTON -->
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<h1>📊 Admin Dashboard</h1>
+
+<div class="controls">
+  <button onclick="loadData()">🔄 Refresh</button>
+  <button onclick="filterLate()">🔴 Late Only</button>
+  <button onclick="filterOnTime()">🟢 On Time</button>
+  <button onclick="loadData()">📋 Show All</button>
+
+  <br><br>
+
+  <input type="text" id="searchInput" placeholder="Search by name..."
+         onkeyup="searchData()" style="padding:8px; width:200px; border-radius:5px;">
+</div>
+
+<table border="1" style="margin:20px auto; width:95%;">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Standard</th>
+      <th>Book</th>
+      <th>Mobile</th>
+      <th>Reminder</th>
+      <th>Borrow Date</th>
+      <th>Return Date</th>
+      <th>Status</th>
+      <th>Alert</th>
+      <th>Late Days</th>
+      <th>Charge</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+let globalData = [];
+
+// ================= LOGOUT FUNCTION =================
+function logout(){
+    alert("Logged out successfully ✅");
+    localStorage.removeItem("adminLoggedIn"); // साफ कर दीजिए जो लॉगिन स्टेट रखी थी
+    window.location.href = "index.html"; // या तुम्हारा होम पेज जिसका नाम तुमने रखा है
+}
+
+// ================= LOAD =================
+function loadData(){
+    fetch("http://127.0.0.1:5000/getdata")
+    .then(res => res.json())
+    .then(data => {
+        globalData = data;
+        displayData(data);
+    });
+}
+
+// ================= DISPLAY =================
+function displayData(data){
+    let table = document.getElementById("tableBody");
+    table.innerHTML = "";
+
+    data.forEach(item => {
+
+        let borrowDate = new Date(item.borrow_date);
+        let returnDate = item.return_date ? new Date(item.return_date) : null;
+
+        let lateDays = 0, status="On Time", charge="0 ₹", rowClass="ontime";
+
+        if(returnDate){
+            let diffTime = returnDate - borrowDate;
+            let allowedDays = 7;
+            lateDays = Math.max(0, Math.ceil(diffTime/(1000*60*60*24)) - allowedDays);
+            status = lateDays>0 ? "Late" : "On Time";
+            charge = lateDays * 1 + " ₹";
+            rowClass = status==="Late" ? "late" : "ontime";
+        }
+
+        let today = new Date();
+        let dueDate = new Date(borrowDate);
+        dueDate.setDate(dueDate.getDate() + 7);
+
+        let alertText = "🟢 Safe";
+
+        if(returnDate && lateDays > 0){
+            alertText = "🔴 Overdue";
+        }
+        else if(!returnDate && today > dueDate){
+            alertText = "🔴 Not Returned";
+        }
+        else if(!returnDate && (dueDate - today) <= (2 * 24 * 60 * 60 * 1000)){
+            alertText = "🟡 Due Soon";
+        }
+
+        let returnInput = `<input type="date"
+            value="${returnDate ? returnDate.toISOString().split('T')[0] : ''}"
+            onchange="updateReturn(${item.id}, this.value)">`;
+
+        let row = `
+        <tr class="${rowClass}">
+            <td>${item.id}</td>
+            <td>${item.name}</td>
+            <td>${item.standard}</td>
+            <td>${item.book}</td>
+
+            <td>
+              <input type="text" value="${item.mobile || ''}" 
+              onchange="updateMobile(${item.id}, this.value)" 
+              placeholder="Enter Mobile">
+            </td>
+
+            <td>
+              <button onclick="sendReminder(${item.id})">Send</button>
+            </td>
+
+            <td>${borrowDate.toDateString()}</td>
+            <td>${returnInput}</td>
+            <td>${status}</td>
+            <td>${alertText}</td>
+            <td>${lateDays}</td>
+            <td>${charge}</td>
+        </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+// ================= UPDATE MOBILE =================
+function updateMobile(id, mobile){
+    fetch(`http://127.0.0.1:5000/updateMobile/${id}`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({mobile: mobile})
+    });
+}
+
+// ================= REMINDER =================
+function sendReminder(id){
+    let item = globalData.find(d => d.id === id);
+
+    if(!item || !item.mobile){
+        alert("Enter mobile first!");
+        return;
+    }
+
+    alert("📩 Reminder sent to " + item.name + " (" + item.mobile + ")");
+}
+
+// ================= RETURN =================
+function updateReturn(id, returnDate){
+    fetch(`http://127.0.0.1:5000/updateReturn/${id}`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({return_date:returnDate})
+    }).then(() => loadData());
+}
+
+// ================= FILTER =================
+function filterLate(){
+    let filtered = globalData.filter(item => item.late_days > 0);
+    displayData(filtered);
+}
+
+function filterOnTime(){
+    let filtered = globalData.filter(item => item.late_days == 0);
+    displayData(filtered);
+}
+
+// ================= SEARCH =================
+function searchData(){
+    let value = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if(value === ""){
+        displayData(globalData);
+        return;
+    }
+
+    let filtered = globalData.filter(item => {
+        let name = (item.name || "").toLowerCase();
+        let book = (item.book || "").toLowerCase();
+        let mobile = (item.mobile || "").toLowerCase();
+
+        return name.includes(value) || 
+               book.includes(value) || 
+               mobile.includes(value);
+    });
+
+    displayData(filtered);
+}
+
+// ================= AUTO LOAD =================
+loadData();
+setInterval(loadData, 10000);
+
+</script>
+
+</body>
+</html>

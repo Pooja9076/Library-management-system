@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1 class="logo"><a href="#">Online Library Management System</a></h1>
+  <ul class="main-nav">
+    <li><a href="#">Home</a></li>
+    <li><a href="#About">About</a></li>
+    <li><a href="#Books">Books</a></li>
+    <li><a href="#Contact">Contact</a></li>
+<li><a href="login.html" target="_blank">Admin Login</a></li>  </ul>
+</header>
+
+<!-- MAIN -->
+<div class="wrapper">
+
+  <!-- SEARCH -->
+  <div id="search-container">
+    <input type="search" id="search-input" placeholder="Search Title name here.." />
+    <button id="search" type="button">Search</button>
+  </div>
+
+  <!-- FILTER -->
+  <div id="buttons">
+    <button onclick="filterProduct('all')">All</button>
+    <button onclick="filterProduct('Basic')">Basic</button>
+    <button onclick="filterProduct('IT')">IT</button>
+    <button onclick="filterProduct('CSE')">CSE</button>
+    <button onclick="filterProduct('ISE')">ISE</button>
+    <button onclick="filterProduct('Novel')">Novel</button>
+    <button onclick="filterProduct('Fantasy')">Fantasy</button>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="About">
+    <h1 class="heading"><span>About</span></h1>
+
+    <div class="row">
+      <div class="image-container">
+        <img src="img/Ab.jpg" alt="About Library">
+      </div>
+
+      <div class="content">
+        <p>
+          This is a Library Management System that helps students borrow books easily and allows the admin to manage records efficiently.
+
+Students can browse and borrow books, while the admin can track due dates, calculate late fees, store mobile numbers, and send reminders for late returns.
+
+It makes library management simple, fast, and organized. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <h1 class="heading"><span>Books</span></h1>
+  <div id="Books"></div>
+
+  <!-- CONTACT -->
+  <section id="Contact">
+    <div class="row">
+      <div class="contact-form">
+        <h1>Contact Us</h1>
+
+        <form id="form">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <textarea id="message" placeholder="Your Message" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+
+        <p id="responseMsg"></p>
+      </div>
+
+      <div class="image">
+        <img src="img/library.webp" alt="Library">
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ADMIN PANEL -->
+<section id="Admin" style="display:none; text-align:center; margin:20px;">
+
+  <h1 class="heading"><span>Admin Panel</span></h1>
+
+  <button onclick="loadAdminData()">Load Borrowed Books</button>
+
+  <table border="1" id="dataTable" style="margin:20px auto; width:70%;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Standard</th>
+        <th>Book</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</section>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ================= RESET ================= */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f5f8ff;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ================= WRAPPER ================= */
+.wrapper {
+  width: 95%;
+  margin: 0 auto;
+}
+
+/* ================= SEARCH ================= */
+#search-container {
+  margin: 1em 0;
+  text-align: center;
+}
+
+#search-container input {
+  background-color: transparent;
+  width: 40%;
+  border-bottom: 2px solid #110f29;
+  padding: 1em 0.3em;
+}
+
+#search-container input:focus {
+  border-bottom-color: #6759ff;
+}
+
+#search-container button {
+  padding: 1em 2em;
+  margin-left: 1em;
+  background-color: #6759ff;
+  color: #ffffff;
+  border-radius: 5px;
+}
+
+/* ================= FILTER BUTTON ================= */
+.button-value {
+  border: 2px solid #6759ff;
+  padding: 1em 2.2em;
+  border-radius: 3em;
+  background-color: transparent;
+  color: #6759ff;
+  cursor: pointer;
+}
+
+.active {
+  background-color: #6759ff;
+  color: #ffffff;
+}
+
+/* ================= BOOK GRID ================= */
+#Books {
+  display: grid;
+  margin-left: 100px;
+  grid-template-columns: auto auto auto;
+  gap: 1.5em;
+  padding: 2em 0;
+}
+
+.card {
+  background-color: #ffffff;
+  max-width: 18em;
+  padding: 1em;
+  border-radius: 5px;
+  box-shadow: 1em 2em 2.5em rgba(1, 2, 68, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.image-container {
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+  height: 15em;
+  object-fit: contain;
+}
+
+.container {
+  padding-top: 1em;
+  color: #110f29;
+}
+
+.hide {
+  display: none;
+}
+
+/* ================= HEADER ================= */
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: #34495e;
+}
+
+.logo {
+  font-size: 1.45em;
+}
+
+.main-nav {
+  margin-top: 5px;
+}
+
+.logo a,
+.main-nav a {
+  padding: 10px 15px;
+  text-transform: uppercase;
+  display: block;
+}
+
+.main-nav a:hover {
+  color: #718daa;
+}
+
+.header {
+  padding: .5em;
+  border: 1px solid #a2a2a2;
+  background-color: #f4f4f4;
+  box-shadow: 0px 0px 14px rgba(0,0,0,0.75);
+  border-radius: 5px;
+}
+
+/* ================= ABOUT ================= */
+.heading {
+  text-align: center;
+  font-size: 3rem;
+  padding: 1rem;
+  margin: 2rem 0;
+  background: rgba(44, 9, 147, 0.08);
+}
+
+.About .row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.About .row .content {
+  flex: 1;
+}
+
+/* ================= CONTACT ================= */
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  max-width: 400px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.contact-form button {
+  width: 100%;
+  background: #007BFF;
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #0056b3;
+}
+
+#responseMsg {
+  color: green;
+}
+
+/* ================= BUTTON ================= */
+button {
+  margin-top: 10px;
+  padding: 8px;
+  background: #28a745;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ================= DARK MODE ================= */
+.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark .card {
+  background: #1e1e1e;
+}
+
+/* ================= POPUP ================= */
+#popupForm {
+  position: fixed;
+  top: 30%;
+  left: 40%;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 0 10px black;
+  z-index: 1000;
+  border-radius: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media screen and (max-width: 720px) {
+  img {
+    height: 10em;
+  }
+
+  .card {
+    max-width: 10em;
+  }
+
+  #Books {
+    grid-template-columns: auto auto;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 769px) {
+  .header,
+  .main-nav {
+    display: flex;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1025px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
